@@ -27,7 +27,7 @@ spec:
       source:
         repoURL: https://github.com/WGBH-MLA/ov-deploy
         path: charts/openvault
-        targetRevision: openvault-v1
+        targetRevision: main
         helm:
           valuesObject:
             global:

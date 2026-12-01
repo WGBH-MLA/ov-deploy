@@ -16,6 +16,11 @@ spec:
           url: ov.dev.wgbh-mla.org
           backend:
             debug: true
+            image:
+              tag: main
+          frontend:
+            image:
+              tag: main
           organ:
             url: https://organ.wgbh-mla.org
         app-template:

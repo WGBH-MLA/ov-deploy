@@ -31,7 +31,7 @@ global:
       # repository for the backend image
       repository: ghcr.io/wgbh-mla/ov-wag
       # tag for the backend image
-      tag: v1.1.5
+      tag: v1.2.1
     # Django settings module location string for Wagtail
     settingsModule: ov_wag.settings.production
     # number of workers for the backend
@@ -83,7 +83,7 @@ global:
       # repository for the frontend image
       repository: ghcr.io/wgbh-mla/ov-frontend
       # tag for the frontend image
-      tag: v1.1.0
+      tag: v1.2.0
   # Google configuration
   google:
     # Google client ID

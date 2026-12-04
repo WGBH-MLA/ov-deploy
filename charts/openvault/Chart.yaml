@@ -1,7 +1,7 @@
 apiVersion: v2
 name: openvault
 description: Archives presentation website, built with Wagtail and Remix.
-version: 1.0.1
+version: 1.1.0
 appVersion: v1.2.1
 dependencies:
 - name: app-template

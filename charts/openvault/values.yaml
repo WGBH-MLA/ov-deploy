@@ -84,10 +84,6 @@ global:
       repository: ghcr.io/wgbh-mla/ov-frontend
       # tag for the frontend image
       tag: v1.2.0
-  # Google configuration
-  google:
-    # Google client ID
-    clientId: null
   # Organ configuration
   organ:
     # URL for the Organ service
@@ -105,8 +101,6 @@ app-template:
   controllers:
     # backend deployment: Wagtail CMS + API
     backend:
-      serviceAccount:
-        identifier: default
       containers:
         main:
           image:
@@ -159,8 +153,6 @@ app-template:
         surge: 50%
     # frontend deployment: Remix web application
     frontend:
-      serviceAccount:
-        identifier: default
       containers:
         main:
           image:
@@ -213,8 +205,6 @@ app-template:
     # update-index updates the Elasticsearch index weekly
     update-index:
       type: cronjob
-      serviceAccount:
-        identifier: default
       cronjob:
         schedule: 0 8 * * *
       containers:
@@ -233,27 +223,6 @@ app-template:
           - python
           - manage.py
           - update_index
-
-    # restart-backend restarts the backend deployment daily
-    restart-backend:
-      enabled: false
-      type: cronjob
-      cronjob:
-        schedule: 0 8 * * *
-      serviceAccount:
-        identifier: backend-restart
-      containers:
-        main:
-          image:
-            repository: alpine/kubectl
-            tag: 1.37.2
-          command:
-          - kubectl
-          - rollout
-          - restart
-          - deployment
-          - --selector=app.kubernetes.io/component=backend
-
   ### ConfigMaps ###
   configMaps:
     backend:
@@ -262,11 +231,10 @@ app-template:
         DJANGO_SETTINGS_MODULE: '{{ .Values.global.backend.settingsModule }}'
         WAGTAILADMIN_BASE_URL: https://{{ template "openvault.url" . }}
         WAGTAILAPI_BASE_URL: http://{{ template "openvault.backend.fullname" . }}/api/v2
-        OV_DB_HOST: '{{ .Values.global.db.host }}'
-        OV_DB_NAME: '{{ .Values.global.db.name | default .Release.Name }}'
-        OV_DB_USER: '{{ .Values.global.db.user }}'
-        OV_DB_PORT: '{{ .Values.global.db.port }}'
-        OV_GOOGLE_CLIENT_ID: '{{ .Values.global.google.clientId }}'
+        DB_HOST: '{{ .Values.global.db.host }}'
+        DB_NAME: '{{ .Values.global.db.name | default .Release.Name }}'
+        DB_USER: '{{ .Values.global.db.user }}'
+        DB_PORT: '{{ .Values.global.db.port }}'
         OIDC_CLIENT_ID: '{{ .Values.global.auth.clientId }}'
         OIDC_SERVER_URL: '{{ .Values.global.auth.url }}/application/o/{{ .Values.global.auth.slug }}/'
         OV_DEBUG: '{{ .Values.global.backend.debug }}'
@@ -344,34 +312,6 @@ app-template:
       - secretName: '{{ template "openvault.name" . }}-tls'
         hosts:
         - '{{ template "openvault.url" . }}'
-
-  ### Service Accounts ###
-  serviceAccount:
-    default: {}
-    backend-restart: {}
-
-  ### RBAC ###
-  rbac:
-    roles:
-      backend-restart:
-        type: Role
-        rules:
-        - apiGroups:
-          - apps
-          resources:
-          - deployments
-          verbs:
-          - list
-          - patch
-    bindings:
-      backend-restart:
-        type: RoleBinding
-        roleRef:
-          apiGroup: rbac.authorization.k8s.io
-          kind: Role
-          identifier: backend-restart
-        subjects:
-        - identifier: backend-restart
 
   ### Raw Resources ###
   rawResources:

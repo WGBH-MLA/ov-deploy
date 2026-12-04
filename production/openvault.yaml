@@ -1,0 +1,65 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: openvault
+  namespace: argo-cd
+spec:
+  project: ov
+  source:
+    repoURL: https://github.com/WGBH-MLA/ov-deploy
+    path: charts/openvault
+    helm:
+      valuesObject:
+        global:
+          aapb:
+            url: americanarchive.org
+          auth:
+            url: https://auth.wgbh-mla.org
+          db:
+            host: openvault.cmrjt7rckp5r.us-east-1.rds.amazonaws.com
+            name: openvault
+            user: postgres
+          domain: wgbh.org
+          certIssuer: letsencrypt-production-http
+          elasticsearch:
+            externalSecretsKey: prod/ov/elasticsearch
+            url: https://elastic.wgbh-mla.org
+          frontend:
+            externalSecretsKey: prod/ov/frontend
+
+        app-template:
+          controllers:
+            backend:
+              externalSecretsKey: prod/ov/backend
+              containers:
+                main:
+                  env:
+                  - name: DB_PASSWORD
+                    valueFrom:
+                      secretKeyRef:
+                        name: rds!db-30ce1591-67a9-488b-a17d-20164754d9b3
+                        key: password
+            frontend:
+              externalSecretsKey: prod/ov/frontend
+            update-index:
+              containers:
+                main:
+                  env:
+                  - name: DB_PASSWORD
+                    valueFrom:
+                      secretKeyRef:
+                        name: rds!db-30ce1591-67a9-488b-a17d-20164754d9b3
+                        key: password
+          rawResources:
+            external-backend-secrets:
+              enabled: true
+            external-frontend-secrets:
+              enabled: true
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ov
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true

@@ -55,7 +55,7 @@ metadata:
   name: ov-wag-secret
   namespace: ov
 stringData:
-  OV_DB_PASSWORD: YOUR POSTGRES PASSWORD HERE
+  DB_PASSWORD: YOUR POSTGRES PASSWORD HERE
   OV_SECRET_KEY: RanDOmSeCrEtKeY_fOr_sESsion_cOOkies
   AWS_ACCESS_KEY_ID : # AWS IAM user access key
   AWS_SECRET_ACCESS_KEY: # AWS IAM user secret key

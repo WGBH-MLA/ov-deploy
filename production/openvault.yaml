@@ -32,7 +32,7 @@ spec:
           frontend:
             externalSecretsKey: prod/ov/frontend
             image:
-              tag: main
+              tag: pr-345
           s3:
             name: media.openvault.wgbh.org
         app-template:

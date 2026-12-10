@@ -7,7 +7,6 @@ spec:
   project: ov
   source:
     repoURL: https://github.com/WGBH-MLA/ov-deploy
-    targetRevision: production
     path: charts/openvault
     helm:
       valuesObject:

@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/WGBH-MLA/ov-deploy
     targetRevision: production
-    path: production
+    path: charts/openvault
     helm:
       valuesObject:
         global:

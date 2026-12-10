@@ -1,0 +1,84 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: openvault
+  namespace: argo-cd
+spec:
+  project: ov
+  source:
+    repoURL: https://github.com/WGBH-MLA/ov-deploy
+    path: charts/openvault
+    helm:
+      valuesObject:
+        global:
+          aapb:
+            url: americanarchive.org
+          auth:
+            clientId: 4qXQz0n7ZRGOidDO34qFPrtXN4UjkDvCWxYqEC4F
+            url: https://auth.wgbh-mla.org
+          backend:
+            externalSecretsKey: prod/ov/backend
+            image:
+              tag: pr-258
+          db:
+            host: openvault.cmrjt7rckp5r.us-east-1.rds.amazonaws.com
+            name: openvault
+            user: postgres
+          domain: wgbh.org
+          certIssuer: letsencrypt-production-http
+          elasticsearch:
+            url: https://elastic.wgbh-mla.org
+          frontend:
+            externalSecretsKey: prod/ov/frontend
+            image:
+              tag: pr-345
+          s3:
+            name: media.openvault.wgbh.org
+        app-template:
+          controllers:
+            backend:
+              containers:
+                main:
+                  env:
+                  - name: DB_PASSWORD
+                    valueFrom:
+                      secretKeyRef:
+                        name: '{{ template "openvault.backend.fullname" . }}-db-secrets'
+                        key: password
+            update-index:
+              containers:
+                main:
+                  env:
+                  - name: DB_PASSWORD
+                    valueFrom:
+                      secretKeyRef:
+                        name: '{{ template "openvault.backend.fullname" . }}-db-secrets'
+                        key: password
+          rawResources:
+            external-backend-secrets:
+              enabled: true
+            external-frontend-secrets:
+              enabled: true
+            external-db-secrets:
+              manifest:
+                apiVersion: external-secrets.io/v1
+                kind: ExternalSecret
+                spec:
+                  refreshInterval: 1h0m0s
+                  secretStoreRef:
+                    name: aws-secrets
+                    kind: ClusterSecretStore
+                  target:
+                    name: '{{ template "openvault.backend.fullname" . }}-db-secrets'
+                    creationPolicy: Owner
+                  dataFrom:
+                  - extract:
+                      key: rds!db-30ce1591-67a9-488b-a17d-20164754d9b3
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: openvault
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true

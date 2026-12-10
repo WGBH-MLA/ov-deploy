@@ -3,25 +3,25 @@ version: '3.8'
 services:
   wagtail:
     ports:
-      - 8000:80
+    - 8000:80
     depends_on:
-      - db
+    - db
     environment:
-      OV_DB_HOST: db
+      DB_HOST: db
     env_file:
-      - ov-wag/.env
+    - ov-wag/.env
     volumes:
-      - ./ov-wag:/app
+    - ./ov-wag:/app
   front:
     volumes:
-      - ./ov-frontend:/var/app
+    - ./ov-frontend:/var/app
     ports:
-      - 3000:3000
+    - 3000:3000
   db:
     env_file:
-      - ov-wag/.db
+    - ov-wag/.db
     volumes:
-      - ./ov-wag/db:/var/lib/postgresql/data
+    - ./ov-wag/db:/var/lib/postgresql/data
   wagtail-tests:
     volumes:
-      - ./ov-wag:/app
+    - ./ov-wag:/app

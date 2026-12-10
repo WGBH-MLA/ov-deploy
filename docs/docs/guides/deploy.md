@@ -2,7 +2,7 @@
 
 !!! kube "Setup"
 
-    If you haven't set up a production environment, follow the steps in [Setup](setup.md#production) first.
+    If you haven't set up a production environment, follow the steps in [Setup](../tutorials/quickstart.md) first.
 
 ## Helm
 The recommended way to deploy Open Vault is using the Helm Chart.

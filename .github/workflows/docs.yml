@@ -1,46 +1,33 @@
-# Build and deploy the documentation to GitHub Pages
-name: 📚 docs
+name: 📚 Docs
 on:
-  pull_request:
-    branches:
-    - main
-    paths:
-    - docs/**
   push:
     branches:
     - main
     - docs
-    paths:
-    - docs/**
-  workflow_dispatch:
-
-concurrency:
-  group: publish-pages
-
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 jobs:
   deploy:
-    defaults:
-      run:
-        working-directory: ./docs
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-    - name: 📰 Checkout
-      uses: actions/checkout@v7
+    - uses: actions/configure-pages@v5
+    - uses: actions/checkout@v5
       with:
-        fetch-depth: 0
-
-    - name: 😎 Install uv
-      uses: astral-sh/setup-uv@v7
-
-    - name: 🛠 Configure Git
-      run: |
-        git config user.name "$GITHUB_ACTOR"
-        git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
-
-    - name: 🧵 Get current version string
-      run: echo VERSION_NAME=$(uv run mike list latest) >> $GITHUB_ENV
-
-    - name: 🏗️ Deploy
-      run: uv run mike deploy --push --update-aliases "${VERSION_NAME% \[latest\]}" latest
+        sparse-checkout: |
+          docs
+    - uses: actions/setup-python@v5
+      with:
+        python-version: 3.x
+    - run: pip install zensical
+    - run: zensical build --clean
+      working-directory: docs
+    - uses: actions/upload-pages-artifact@v4
+      with:
+        path: docs/site
+    - uses: actions/deploy-pages@v4
+      id: deployment

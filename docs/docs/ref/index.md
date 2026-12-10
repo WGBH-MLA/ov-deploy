@@ -81,7 +81,7 @@ The following are some definitions for some of the terms used in this guide:
 ### Production
 : The fully deployed stack, publicly available to all clients
 
- : [Deployment](deploy.md) is orchestrated through `kubernetes`.
+ : [Deployment](../guides/deploy.md) is orchestrated through `kubernetes`.
 
 ### Demo / Staging
 

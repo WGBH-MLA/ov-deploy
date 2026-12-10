@@ -45,7 +45,7 @@ To update the configuration of a deployment, simply change the value in the depl
 ## Database
 Data is stored in a PostGreSQL database, hosted in AWS RDS. This page describes common maintenance tasks for the database.
 
-For more details about creating and configuring the database, see [setup#db](setup.md#db).
+For more details about creating and configuring the database, see [setup#db](../tutorials/quickstart.md#database).
 
 ### Backup
 Backups are created automatically by AWS RDS. To create a manual backup, use the AWS console.

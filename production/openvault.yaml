@@ -7,7 +7,7 @@ spec:
   project: ov
   source:
     repoURL: https://github.com/WGBH-MLA/ov-deploy
-    branch: production
+    targetRevision: production
     path: production
     helm:
       valuesObject:

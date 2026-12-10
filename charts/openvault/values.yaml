@@ -59,8 +59,6 @@ global:
 
   # ElasticSearch configuration
   elasticsearch:
-    # External Secrets key holding ES_PASSWORD for the backend user. default dev/ov/elasticsearch
-    externalSecretsKey: null
     # GBH Vault index name. default gbh-series
     gbhIndex: gbh-series
     # Open Vault index name. default <release-name>
@@ -104,9 +102,7 @@ app-template:
       containers:
         main:
           image:
-            # #FIXME: this should be a templatable value like the image tag, but it isn't working
-            # repository: '{{ .Values.global.backend.image.repository }}'
-            repository: ghcr.io/wgbh-mla/ov-wag
+            repository: '{{ .Values.global.backend.image.repository }}'
             tag: '{{ .Values.global.backend.image.tag }}'
           envFrom:
           - configMapRef:
@@ -156,9 +152,7 @@ app-template:
       containers:
         main:
           image:
-            # #FIXME see above templating error
-            # repository: '{{ .Values.global.frontend.image.repository }}'
-            repository: ghcr.io/wgbh-mla/ov-frontend
+            repository: '{{ .Values.global.frontend.image.repository }}'
             tag: '{{ .Values.global.frontend.image.tag }}'
           envFrom:
           - configMapRef:
@@ -210,9 +204,7 @@ app-template:
       containers:
         main:
           image:
-            # #FIXME see above templating error
-            # repository: '{{ .Values.global.backend.image.repository }}'
-            repository: ghcr.io/wgbh-mla/ov-wag
+            repository: '{{ .Values.global.backend.image.repository }}'
             tag: '{{ .Values.global.backend.image.tag }}'
           envFrom:
           - configMapRef:

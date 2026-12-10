@@ -61,7 +61,7 @@ global:
   elasticsearch:
     # GBH Vault index name. default gbh-series
     gbhIndex: gbh-series
-    # Wagtail index prefix. default <release-name>
+    # Wagtail index prefix (without `__`). default <release-name>
     indexPrefix: null
     # username for the backend
     username: wagtail
@@ -239,7 +239,7 @@ app-template:
         OV_TRUSTED_ORIGINS: https://{{ template "openvault.url" . }},http://localhost:8000
         OV_WORKERS: '{{ .Values.global.backend.workers }}'
         PREVIEW_CLIENT_URLS: '{ "ov": "https://{{ template "openvault.url" . }}/preview", "aapb": "{{ .Values.global.aapb.url }}/preview" }'
-        ES_INDEX_PREFIX: '{{ .Values.global.elasticsearch.indexPrefix | default .Release.Name }}'
+        ES_INDEX_PREFIX: '{{ .Values.global.elasticsearch.indexPrefix | default .Release.Name }}__'
         ES_URL: '{{ .Values.global.elasticsearch.url }}'
         ES_USER: '{{ .Values.global.elasticsearch.username }}'
 

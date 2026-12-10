@@ -3,6 +3,34 @@ entries:
   openvault:
   - apiVersion: v2
     appVersion: v1.2.1
+    created: "2026-12-10T23:03:27.006568499Z"
+    dependencies:
+    - name: app-template
+      repository: https://bjw-s-labs.github.io/helm-charts
+      version: 5.3.0
+    description: Archives presentation website, built with Wagtail and Remix.
+    digest: 25e6a73c880d7f290f30ee5256e58f519757d945dbf8b1d10323558420ef4b1a
+    home: https://wgbh-mla.github.io/ov-deploy/
+    icon: https://wgbh-mla.github.io/ov-deploy/latest/assets/ov-logo-purple.png
+    keywords:
+    - wagtail
+    - remix
+    - postgres
+    - elasticsearch
+    - s3
+    - archive
+    - cms
+    maintainers:
+    - email: ryan_harbert@wgbh.org
+      name: Harpo
+    name: openvault
+    sources:
+    - https://github.com/WGBH-MLA/ov-deploy
+    urls:
+    - https://github.com/WGBH-MLA/ov-deploy/releases/download/openvault-1.1.0/openvault-1.1.0.tgz
+    version: 1.1.0
+  - apiVersion: v2
+    appVersion: v1.2.1
     created: "2026-12-03T19:49:40.796235253Z"
     dependencies:
     - name: app-template
@@ -617,4 +645,4 @@ entries:
     urls:
     - https://github.com/WGBH-MLA/ov-deploy/releases/download/openvault-0.3.0/openvault-0.3.0.tgz
     version: 0.3.0
-generated: "2026-12-03T19:49:40.796306125Z"
+generated: "2026-12-10T23:03:27.006696321Z"

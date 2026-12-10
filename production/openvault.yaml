@@ -7,7 +7,7 @@ spec:
   project: ov
   source:
     repoURL: https://github.com/WGBH-MLA/ov-deploy
-    path: charts/openvault
+    path: production
     helm:
       valuesObject:
         global:
@@ -77,7 +77,7 @@ spec:
 
   destination:
     server: https://kubernetes.default.svc
-    namespace: ov
+    namespace: openvault
   syncPolicy:
     automated:
       selfHeal: true

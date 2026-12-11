@@ -12,7 +12,7 @@ spec:
       valuesObject:
         global:
           aapb:
-            url: americanarchive.org
+            url: https://americanarchive.org
           auth:
             clientId: 4qXQz0n7ZRGOidDO34qFPrtXN4UjkDvCWxYqEC4F
             url: https://auth.wgbh-mla.org

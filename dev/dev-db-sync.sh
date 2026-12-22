@@ -23,7 +23,7 @@ fi
 echo "Connected to $DB_NAME successfully."
 
 echo "Attempting to dump | restore from $SOURCE_DB_NAME to $DB_NAME..."
-pg_dump "$SOURCE_DB_URL/$SOURCE_DB_NAME" | pg_restore --no-owner --clean --if-exists -d "$DEST_DB_URL/$DB_NAME" &&\
+pg_dump -Fc "$SOURCE_DB_URL/$SOURCE_DB_NAME" | pg_restore --no-owner --clean --if-exists -d "$DEST_DB_URL/$DB_NAME" &&\
 echo "Database $DB_NAME synced successfully!" &&\
 exit 0 || {
   >&2 echo "Failed to create or restore the database."

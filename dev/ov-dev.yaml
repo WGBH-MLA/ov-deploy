@@ -90,16 +90,16 @@ spec:
                     DEST_DB_URL="postgresql://$DB_USER:$DB_PASSWORD@$DB_HOST:$DB_PORT"
 
                     MAX_RETRIES=5
-                    # Check if the database is ready
-                    until pg_isready -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER"; do
+                    # Check if the source database is ready
+                    until pg_isready -h "$SOURCE_DB_HOST" -p 5432 -U "$SOURCE_DB_USER"; do
                       if [ $((MAX_RETRIES--)) -eq 0 ]; then
-                        >&2 echo "Error: PostgreSQL host ${OV_DB_HOST} is not ready after multiple attempts. Exiting..."
+                        >&2 echo "Error: PostgreSQL host ${SOURCE_DB_HOST} is not ready after multiple attempts. Exiting..."
                         exit 1
                       fi
-                      echo "Waiting for PostgreSQL host ${OV_DB_HOST} to be ready..."
+                      echo "Waiting for PostgreSQL host ${SOURCE_DB_HOST} to be ready..."
                       sleep 5
                     done
-                    echo "PostgreSQL host ${OV_DB_HOST} is ready."
+                    echo "PostgreSQL host ${SOURCE_DB_HOST} is ready."
 
                     # Check if the database exists by attempting to connect
                     MESSAGE=$(psql "$DEST_DB_URL/$DB_NAME" -c '\q' 2>&1 > /dev/null)

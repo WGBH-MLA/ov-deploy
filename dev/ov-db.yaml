@@ -12,7 +12,7 @@ spec:
     helm:
       valuesObject:
         version:
-          postgresql: 18
+          postgresql: '18'
         cluster:
           imageName: ghcr.io/cloudnative-pg/postgresql:18-minimal-trixie
           instances: 1

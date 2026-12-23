@@ -12,12 +12,11 @@ spec:
     helm:
       valuesObject:
         cluster:
-          cluster:
-            imageName: ghcr.io/cloudnative-pg/postgresql:18-minimal-trixie
-            instances: 1
-            initdb:
-              database: openvault
-              owner: app
+          imageName: ghcr.io/cloudnative-pg/postgresql:18-minimal-trixie
+          instances: 1
+          initdb:
+            database: openvault
+            owner: app
   destination:
     server: https://kubernetes.default.svc
     namespace: ov
